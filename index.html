@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>ULTRON 0</title>
+<style>
+:root{--cyan:#4de7ff;--red:#ff405c;--bg:#070b16;--panel:#101a2c;--muted:#9ab1c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 15%,#132844 0,#070b16 48%,#03050b 100%);color:#eafaff;font-family:system-ui,Arial,sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:22px 16px 34px}.top{text-align:center;letter-spacing:.24em;color:var(--cyan);font-size:12px}
+h1{text-align:center;margin:8px 0 3px;font-size:clamp(34px,10vw,58px);letter-spacing:.12em;text-shadow:0 0 22px #00cfff88}
+.sub{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.12em}
+.core-wrap{display:grid;place-items:center;margin:25px auto 20px}
+.core{width:190px;height:190px;border-radius:50%;border:1px solid #4de7ff88;display:grid;place-items:center;position:relative;box-shadow:0 0 22px #00cfff33,inset 0 0 28px #00cfff22}
+.core:before,.core:after{content:"";position:absolute;border-radius:50%;inset:12px;border:1px dashed #4de7ff88;animation:spin 18s linear infinite}
+.core:after{inset:27px;border:2px solid #ff405c88;border-left-color:transparent;border-right-color:transparent;animation:spin 7s linear infinite reverse}
+.eye{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#fff 0,#4de7ff 18%,#087da5 48%,#061629 72%);box-shadow:0 0 28px var(--cyan),0 0 60px #00cfff55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{text-align:center;color:var(--cyan);font-size:13px;letter-spacing:.1em;min-height:22px}
+.panel{background:#0c1728cc;border:1px solid #4de7ff44;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 8px 30px #0005}
+.log{height:190px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:12px;max-width:92%;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.bot{background:#10283a;border:1px solid #35cce455;align-self:flex-start}.user{background:#2b1724;border:1px solid #ff405c55;align-self:flex-end}
+.controls{display:flex;gap:9px;margin-top:12px}.controls input{min-width:0;flex:1;background:#060d19;border:1px solid #4de7ff66;border-radius:12px;color:white;padding:13px;font-size:15px;outline:none}
+button{border:1px solid #4de7ff88;background:#10283a;color:#eafaff;border-radius:12px;padding:12px 14px;font-weight:650}
+button:active{transform:scale(.98)}.mic{background:linear-gradient(135deg,#087da5,#12304a);min-width:58px;font-size:19px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button{font-size:12px;padding:9px 11px;color:var(--cyan)}
+.note{color:var(--muted);font-size:12px;line-height:1.5;margin:14px 2px}
+footer{text-align:center;color:#607b94;font-size:10px;letter-spacing:.16em;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top">PERSONAL ASSISTANT SYSTEM</div>
+ <h1>ULTRON 0</h1>
+ <div class="sub">ANDROID EDITION • ZERO-COST STARTER</div>
+ <div class="core-wrap"><div class="core"><div class="eye"></div></div></div>
+ <div class="status" id="status">SYSTEM ONLINE · LOCAL DEMO</div>
+ <section class="panel">
+  <div class="log" id="log" aria-live="polite">
+   <div class="msg bot">ULTRON 0 online. Hello! Type a command or tap the microphone. I can tell the time/date, open websites, and respond to basic commands in this starter build.</div>
+  </div>
+  <div class="controls">
+   <input id="entry" placeholder="Type a command..." autocomplete="off">
+   <button class="mic" id="mic" title="Speak">🎙</button>
+   <button id="send">SEND</button>
+  </div>
+ </section>
+ <section class="panel">
+  <div style="color:var(--cyan);font-size:12px;letter-spacing:.14em;margin-bottom:10px">QUICK COMMANDS</div>
+  <div class="quick">
+   <button data-cmd="What time is it?">TIME</button>
+   <button data-cmd="What is today's date?">DATE</button>
+   <button data-cmd="Open YouTube">OPEN YOUTUBE</button>
+   <button data-cmd="Open Google">OPEN GOOGLE</button>
+   <button data-cmd="Help">HELP</button>
+  </div>
+ </section>
+ <p class="note">Starter build: voice input depends on your Android browser's speech-recognition support and microphone permission. This version works without an API key, but it is not yet connected to a full online AI model. Do not enter passwords or private information.</p>
+ <footer>ULTRON 0 · INITIAL PROTOTYPE</footer>
+</main>
+<script>
+const log=document.getElementById('log'),entry=document.getElementById('entry'),statusEl=document.getElementById('status');
+function say(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';speechSynthesis.speak(u)}catch(e){}}
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function reply(text,speak=true){add(text,'bot');if(speak)say(text)}
+function run(raw){
+ const q=raw.trim();if(!q)return;add(q,'user');entry.value='';
+ const s=q.toLowerCase();
+ if(/\b(time|clock)\b/.test(s)){reply('The time is '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.');return}
+ if(/\b(date|today|day)\b/.test(s)){reply('Today is '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.');return}
+ if(s.includes('open youtube')){reply('Opening YouTube.');window.open('https://www.youtube.com','_blank');return}
+ if(s.includes('open google')){reply('Opening Google.');window.open('https://www.google.com','_blank');return}
+ if(s.includes('open chatgpt')){reply('Opening ChatGPT.');window.open('https://chatgpt.com','_blank');return}
+ if(/\b(hello|hi|hey)\b/.test(s)){reply('Hello. ULTRON 0 is ready. What would you like me to do?');return}
+ if(s.includes('help')){reply('Try: What time is it? What is today’s date? Open YouTube. Open Google. Open ChatGPT.');return}
+ reply('I heard you say: "'+q+'". My full AI brain is not connected yet. This starter version handles basic commands; the next step is connecting a free-tier AI service.');
+}
+document.getElementById('send').addEventListener('click',()=>run(entry.value));
+entry.addEventListener('keydown',e=>{if(e.key==='Enter')run(entry.value)});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.cmd)));
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById('mic').addEventListener('click',()=>{
+ if(!SpeechRecognition){statusEl.textContent='VOICE INPUT NOT AVAILABLE IN THIS BROWSER';reply('Voice recognition is not supported here. Try Chrome on Android, or type your command.',false);return}
+ const rec=new SpeechRecognition();rec.lang='en-IN';rec.interimResults=false;rec.maxAlternatives=1;
+ statusEl.textContent='LISTENING…';rec.onresult=e=>{statusEl.textContent='PROCESSING…';run(e.results[0][0].transcript);statusEl.textContent='SYSTEM ONLINE · LOCAL DEMO'};
+ rec.onerror=()=>{statusEl.textContent='MICROPHONE ERROR · CHECK PERMISSION';};
+ rec.onend=()=>{if(statusEl.textContent==='LISTENING…')statusEl.textContent='SYSTEM ONLINE · LOCAL DEMO'};
+ try{rec.start()}catch(e){statusEl.textContent='VOICE INPUT UNAVAILABLE'}
+});
+</script>
+</body></html>
